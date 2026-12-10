@@ -226,6 +226,9 @@ jobs:
       - uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5 # v2.7.0
       - name: Run ShellCheck
         uses: ludeeus/action-shellcheck@00b27aa7cb85167568cb48a3838b75f4265f2bca # master
+        with:
+          # Pinned, so that a new ShellCheck release with new checks does not break CI unannounced.
+          version: v0.12.0
         env:
           SHELLCHECK_OPTS: -e SC1090 -e SC2119 -e SC1091
 

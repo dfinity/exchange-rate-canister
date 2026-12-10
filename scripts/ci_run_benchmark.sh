@@ -39,7 +39,9 @@ CANBENCH_RESULTS_CSV_FILE="/tmp/canbench_results_${CANBENCH_JOB_NAME}.csv"
 # version could change the output format or the measured instruction counts,
 # which would silently skew the regression gate.
 CANBENCH_VERSION=0.4.1
-if ! canbench --version 2>/dev/null | grep -qw "$CANBENCH_VERSION"; then
+# Read the version with a here-string rather than a pipe: with `pipefail`, `grep -q`
+# exiting early can fail the pipeline even when the version matches.
+if ! grep -qw "$CANBENCH_VERSION" <<<"$(canbench --version 2>/dev/null)"; then
     cargo install --version "$CANBENCH_VERSION" --locked --force canbench
 fi
 
